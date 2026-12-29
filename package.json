@@ -1,0 +1,8 @@
+{
+  "name": "conveyor-sandbox-gate",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "bin": { "greet": "bin/greet.mjs" },
+  "scripts": { "test": "node --test" }
+}
