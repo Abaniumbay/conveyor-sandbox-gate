@@ -12,8 +12,8 @@ if has ci-fail; then
   exit 1
 fi
 if has review-limit; then
-  # A different line every round: each failure is a new one, so only the return limit stops the item.
-  echo "ERROR: staging scenario: round $GITHUB_RUN_ID"
+  # A different line every push (a short number: Conveyor reads long hex-like numbers as commit ids): each failure is a new one, so only the return limit stops the item.
+  echo "ERROR: staging scenario: round $GITHUB_RUN_NUMBER"
   exit 1
 fi
 if has operator-clears-stop && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
