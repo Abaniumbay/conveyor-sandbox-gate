@@ -16,7 +16,12 @@ if has review-limit; then
   echo "ERROR: staging scenario: round $GITHUB_RUN_NUMBER"
   exit 1
 fi
-if has operator-clears-stop && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
-  echo "ERROR: staging scenario: this check fails once"
-  exit 1
+if has operator-clears-stop; then
+  # It fails until a run of the branch has been run again (the Operator's rerun), not on the first attempt of each run:
+  # the branch is brought up to date when other items merge, and every new run would fail again.
+  reran=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$HEAD_REF" --jq '[.workflow_runs[] | select(.run_attempt > 1)] | length')
+  if [ "$GITHUB_RUN_ATTEMPT" = 1 ] && [ "$reran" = 0 ]; then
+    echo "ERROR: staging scenario: this check fails once"
+    exit 1
+  fi
 fi
