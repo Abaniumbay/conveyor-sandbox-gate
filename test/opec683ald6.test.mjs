@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { test } from 'node:test';
+
+test('opec683ald6 greets a name', () => {
+  const result = spawnSync(process.execPath, ['bin/greet.mjs', 'opec683ald6', 'Ada'], { encoding: 'utf8' });
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout, 'Good opec683ald6, Ada!\n');
+});
